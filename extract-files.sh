@@ -54,6 +54,12 @@ if [ -z "${SRC}" ]; then
 fi
 function blob_fixup() {
     case "${1}" in
+        vendor/lib64/hw/camera.xiaomi.so)
+            "${SIGSCAN}" -p "5e 07 00 94" -P "1F 20 03 D5" -f "${2}"
+            ;;
+        vendor/lib64/vendor.xiaomi.hardware.cameraperf@1.0-impl.so)
+            "${SIGSCAN}" -p "21 00 80 52 7c 00 00 94" -P "21 00 80 52 1F 20 03 D5" -f "${2}"
+            ;;
         vendor/etc/camera/mars_motiontuning.xml | vendor/etc/camera/star_motiontuning.xml)
             sed -i 's/xml=version/xml version/g' "${2}"
             ;;
