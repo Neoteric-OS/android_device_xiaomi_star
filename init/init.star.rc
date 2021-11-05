@@ -17,3 +17,6 @@ on post-fs-data
 on boot
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_hbm
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui
+
+    chown system system /dev/xiaomi-touch
+    chmod 0660 /dev/xiaomi-touch
