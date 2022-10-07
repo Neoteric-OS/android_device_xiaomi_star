@@ -244,6 +244,7 @@ PRODUCT_COPY_FILES += \
 
 # Shims
 PRODUCT_PACKAGES += \
+    lib-ozoaudio \
     libaudioroute-v34 \
     libcrypto_shim.vendor \
     libjsoncpp_shim \

@@ -56,6 +56,7 @@ function blob_fixup() {
     case "${1}" in
         vendor/bin/hw/vendor.ozoaudio.media.c2@1.0-service)
             "${PATCHELF}" --replace-needed "libavservices_minijail_vendor.so" "libavservices_minijail.so" "${2}"
+            "${PATCHELF}" --add-needed "lib-ozoaudio.so" "${2}"
             ;;
         vendor/lib64/libalAILDC.so | vendor/lib64/libalLDC.so | vendor/lib64/libalhLDC.so)
             for s in AHardwareBuffer_allocate AHardwareBuffer_describe AHardwareBuffer_lock AHardwareBuffer_release AHardwareBuffer_unlock; do
