@@ -54,6 +54,9 @@ if [ -z "${SRC}" ]; then
 fi
 function blob_fixup() {
     case "${1}" in
+        vendor/etc/camera/mars_motiontuning.xml | vendor/etc/camera/star_motiontuning.xml)
+            sed -i 's/xml=version/xml version/g' "${2}"
+            ;;
         vendor/etc/camera/pureShot_parameter.xml)
             sed -i -E 's/=([0-9]+)>/="\1">/g' "${2}"
             ;;
