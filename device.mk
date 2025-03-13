@@ -245,6 +245,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libaudioroute-v34 \
     libcrypto_shim.vendor \
+    libprocessgroup_shim \
     libtinyxml2-v34
 
 # Thermal
