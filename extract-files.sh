@@ -54,6 +54,27 @@ if [ -z "${SRC}" ]; then
 fi
 function blob_fixup() {
     case "${1}" in
+        vendor/lib64/libalAILDC.so | vendor/lib64/libalLDC.so | vendor/lib64/libalhLDC.so)
+            for s in AHardwareBuffer_allocate AHardwareBuffer_describe AHardwareBuffer_lock AHardwareBuffer_release AHardwareBuffer_unlock; do
+                "${PATCHELF}" --clear-symbol-version "${s}" "${2}"
+            done
+            ;;
+        vendor/lib64/libanc_dc_plugin_xiaomi_v2.so)
+            "${PATCHELF}" --add-needed "libc++_shared.so" "${2}"
+            ;;
+        vendor/lib64/libarcsoft_hdrplus_hvx_stub.so)
+            for s in remote_handle_close remote_handle_invoke remote_handle_open; do
+                "${PATCHELF}" --clear-symbol-version "${s}" "${2}"
+            done
+            ;;
+        vendor/lib64/libarcsoft_super_night_raw.so | vendor/lib64/libmialgo_pureShot.so | vendor/lib64/libmialgo_rfs.so)
+            for s in remote_handle64_close remote_handle64_invoke remote_handle64_open remote_register_buf_attr remote_session_control rpcmem_alloc rpcmem_free rpcmem_to_fd; do
+                "${PATCHELF}" --clear-symbol-version "${s}" "${2}"
+            done
+            ;;
+        vendor/lib64/libmisight.so)
+            "${PATCHELF}" --add-needed "libjsoncpp_shim.so" "${2}"
+            ;;
         vendor/lib64/hw/camera.qcom.so | vendor/lib64/hw/com.qti.chi.override.so | vendor/lib64/libmialgoengine.so)
             "${PATCHELF}" --add-needed "libprocessgroup_shim.so" "${2}"
             ;;
