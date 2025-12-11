@@ -75,7 +75,11 @@ function blob_fixup() {
         vendor/lib64/libmisight.so)
             "${PATCHELF}" --add-needed "libjsoncpp_shim.so" "${2}"
             ;;
-        vendor/lib64/hw/camera.qcom.so | vendor/lib64/hw/com.qti.chi.override.so | vendor/lib64/libmialgoengine.so)
+        vendor/lib64/hw/camera.qcom.so)
+            "${PATCHELF}" --add-needed "libprocessgroup_shim.so" "${2}"
+            "${PATCHELF}" --replace-needed "libtinyxml2.so" "libtinyxml2-v34.so" "${2}"
+            ;;
+        vendor/lib64/hw/com.qti.chi.override.so | vendor/lib64/libmialgoengine.so)
             "${PATCHELF}" --add-needed "libprocessgroup_shim.so" "${2}"
             ;;
         vendor/lib64/hw/camera.xiaomi.so)
