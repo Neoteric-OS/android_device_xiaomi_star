@@ -158,6 +158,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default
 
+# ION
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # IR
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.xiaomi
