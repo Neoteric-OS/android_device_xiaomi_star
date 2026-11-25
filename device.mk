@@ -152,6 +152,7 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     fstab.default \
+    init.star.rc \
     init.target.rc \
     ueventd.xiaomi.rc
 
