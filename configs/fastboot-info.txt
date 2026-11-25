@@ -1,0 +1,17 @@
+# fastboot-info for star
+# The bootloader only reports has-slot for boot, so name the other slots explicitly.
+version 1
+flash boot
+flash dtbo_a dtbo.img
+flash vendor_boot_a vendor_boot.img
+flash --apply-vbmeta vbmeta_a vbmeta.img
+flash vbmeta_system_a vbmeta_system.img
+reboot fastboot
+update-super
+flash odm
+flash product
+flash system
+flash system_ext
+flash vendor
+if-wipe erase userdata
+if-wipe erase metadata
