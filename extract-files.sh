@@ -54,6 +54,9 @@ if [ -z "${SRC}" ]; then
 fi
 function blob_fixup() {
     case "${1}" in
+        vendor/lib64/c2.dolby.client.so)
+            "${PATCHELF}" --add-needed "libcodec2_hidl_shim.so" "${2}"
+            ;;
         vendor/bin/hw/vendor.ozoaudio.media.c2@1.0-service)
             "${PATCHELF}" --replace-needed "libavservices_minijail_vendor.so" "libavservices_minijail.so" "${2}"
             "${PATCHELF}" --add-needed "lib-ozoaudio.so" "${2}"

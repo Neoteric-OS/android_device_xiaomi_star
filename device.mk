@@ -246,6 +246,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     lib-ozoaudio \
     libaudioroute-v34 \
+    libcodec2_hidl_shim.vendor \
     libcrypto_shim.vendor \
     libjsoncpp_shim \
     libprocessgroup_shim \
