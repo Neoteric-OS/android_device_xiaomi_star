@@ -101,6 +101,9 @@ function blob_fixup() {
         vendor/etc/camera/pureShot_parameter.xml)
             sed -i -E 's/=([0-9]+)>/="\1">/g' "${2}"
             ;;
+        vendor/etc/audio_policy_configuration.xml | vendor/etc/audio/sku_lahaina/audio_policy_configuration.xml)
+            sed -i 's/flags="AUDIO_OUTPUT_FLAG_VOIP_RX"/flags="AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX"/' "${2}"
+            ;;
         vendor/lib/hw/audio.primary.star.so)
             for l in liba2dpoffload libbatterylistener libcirrusspkrprot libcomprcapture libexthwplugin libhdmiedid libhfp libsndmonitor libspkrprot libssrec; do
                 sed -i "s|/vendor/lib/${l}.so|/odm/lib/${l}.so\x00\x00\x00|g" "${2}"
