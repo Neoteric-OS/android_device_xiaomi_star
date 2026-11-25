@@ -1,0 +1,8 @@
+//
+// Copyright (C) 2026 Neoteric OS
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
