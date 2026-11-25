@@ -54,6 +54,20 @@ if [ -z "${SRC}" ]; then
 fi
 function blob_fixup() {
     case "${1}" in
+        vendor/lib/hw/audio.primary.star.so)
+            "${PATCHELF}" --replace-needed "/vendor/lib/liba2dpoffload.so" "/odm/lib/liba2dpoffload.so" "${2}"
+            "${PATCHELF}" --replace-needed "/vendor/lib/libssrec.so" "/odm/lib/libssrec.so" "${2}"
+            "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
+            ;;
+        vendor/lib/libaudioroute_ext.so)
+            "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
+            ;;
+        vendor/lib64/android.hardware.secure_element@1.0-impl.so)
+            "${PATCHELF}" --remove-needed "android.hidl.base@1.0.so" "${2}"
+            ;;
+        vendor/lib64/mediadrm/libwvdrmengine.so | vendor/lib64/libwvhidl.so)
+            "${PATCHELF}" --add-needed "libcrypto_shim.so" "${2}"
+            ;;
     esac
 }
 

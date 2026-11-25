@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Stock configs must precede QTI component copies
+$(call inherit-product, vendor/xiaomi/star/star-vendor.mk)
+
 # Inherit from the Neoteric configuration.
 $(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
 
