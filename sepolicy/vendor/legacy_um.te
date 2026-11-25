@@ -1,0 +1,6 @@
+# Types device/xiaomi/sepolicy expects from newer QCOM sepolicy
+type vendor_dmabuf_qseecom_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_qseecom_ta_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_ese_gpio_device, dev_type;
+type vendor_hal_poweroptservice_qti, domain;
+type vendor_sysfs_sndcard, fs_type, sysfs_type;
