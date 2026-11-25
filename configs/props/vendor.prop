@@ -149,6 +149,7 @@ ro.config.vc_call_vol_steps=11
 ro.crypto.dm_default_key.options_format.version=2
 ro.crypto.volume.metadata.method=dm-default-key
 ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.lahaina.api30
+ro.hardware.audio.primary=star
 ro.hardware.camera=xiaomi
 ro.hardware.fp.fod.touch.ctl.version=2.0
 ro.hardware.fp.fod=true

@@ -55,11 +55,12 @@ fi
 function blob_fixup() {
     case "${1}" in
         vendor/lib/hw/audio.primary.star.so)
-            "${PATCHELF}" --replace-needed "/vendor/lib/liba2dpoffload.so" "/odm/lib/liba2dpoffload.so" "${2}"
-            "${PATCHELF}" --replace-needed "/vendor/lib/libssrec.so" "/odm/lib/libssrec.so" "${2}"
+            for l in liba2dpoffload libbatterylistener libcirrusspkrprot libcomprcapture libexthwplugin libhdmiedid libhfp libsndmonitor libspkrprot libssrec; do
+                sed -i "s|/vendor/lib/${l}.so|/odm/lib/${l}.so\x00\x00\x00|g" "${2}"
+            done
             "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
             ;;
-        vendor/lib/libaudioroute_ext.so)
+        odm/lib/liba2dpoffload.so | odm/lib/libbatterylistener.so | odm/lib/libcomprcapture.so | odm/lib/libexthwplugin.so | odm/lib/libhdmiedid.so | odm/lib/libhfp.so | odm/lib/libsndmonitor.so | odm/lib/libspkrprot.so | odm/lib/libssrec.so | vendor/lib/libaudioroute_ext.so)
             "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
             ;;
         vendor/lib64/android.hardware.secure_element@1.0-impl.so)
