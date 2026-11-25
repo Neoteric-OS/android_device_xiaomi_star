@@ -34,3 +34,5 @@ external_firmware_handler /devices/platform/soc/soc:qcom,trustedvm@d0800000/firm
 external_firmware_handler /devices/platform/soc/soc:qcom,trustedvm@d0800000/firmware/trustedvm.b07 system "/vendor/bin/vmmgr -r"
 external_firmware_handler /devices/platform/soc/soc:qcom,trustedvm@d0800000/firmware/trustedvm.b08 system "/vendor/bin/vmmgr -r"
 external_firmware_handler /devices/platform/soc/soc:qcom,trustedvm@d0800000/firmware/trustedvm.b09 system "/vendor/bin/vmmgr -r"
+
+/dev/goodix_fp            0660   system     system

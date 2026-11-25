@@ -1,0 +1,9 @@
+type vendor_fingerprint_device, dev_type;
+type vendor_sysfs_udfps, sysfs_type, fs_type;
+
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:file create_file_perms;
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_default uhid_device:chr_file rw_file_perms;
+allow hal_fingerprint_default vendor_fingerprint_device:chr_file rw_file_perms;
+allow hal_fingerprint_default vendor_sysfs_udfps:file rw_file_perms;
