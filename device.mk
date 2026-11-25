@@ -216,7 +216,8 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
-    StarFrameworks
+    StarFrameworks \
+    StarSystemUI
 
 # Power
 PRODUCT_PACKAGES += \
