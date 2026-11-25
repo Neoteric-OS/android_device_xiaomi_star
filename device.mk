@@ -49,6 +49,24 @@ TARGET_BOARD_PLATFORM := lahaina
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# QTI components
+TARGET_COMMON_QTI_COMPONENTS := \
+    adreno \
+    alarm \
+    audio \
+    av \
+    bt \
+    display \
+    init \
+    overlay \
+    perf \
+    telephony \
+    usb \
+    wfd \
+    wlan
+
+TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
+
 # Shipping API level
 BOARD_SHIPPING_API_LEVEL := 30
 PRODUCT_SHIPPING_API_LEVEL := 30
