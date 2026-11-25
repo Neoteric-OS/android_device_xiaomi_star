@@ -1,0 +1,10 @@
+//
+// Copyright (C) 2026 Neoteric OS
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+runtime_resource_overlay {
+    name: "StarWifiRes",
+    device_specific: true,
+}
