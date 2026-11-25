@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_automatic_brightness_available">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+    <integer name="config_shutdownBatteryTemperature">600</integer>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.000854701</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.0748474</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.000854701</item>
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H 232 V 137 H 0 V 0 Z @left</string>
+</resources>

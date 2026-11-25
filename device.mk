@@ -214,6 +214,10 @@ PRODUCT_PACKAGES += \
     libstagefright_softomx_plugin.vendor \
     libstagefrighthw
 
+# Overlays
+PRODUCT_PACKAGES += \
+    StarFrameworks
+
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.2.vendor
