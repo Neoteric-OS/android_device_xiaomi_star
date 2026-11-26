@@ -105,17 +105,11 @@ function blob_fixup() {
         vendor/etc/camera/pureShot_parameter.xml)
             sed -i -E 's/=([0-9]+)>/="\1">/g' "${2}"
             ;;
-        vendor/etc/audio_policy_configuration.xml | vendor/etc/audio/sku_lahaina/audio_policy_configuration.xml)
+        vendor/etc/audio/sku_lahaina/audio_policy_configuration.xml)
             sed -i 's/flags="AUDIO_OUTPUT_FLAG_VOIP_RX"/flags="AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX"/' "${2}"
             sed -i -e '/<item>Speaker Safe<\/item>/d' -e '/<devicePort tagName="Speaker Safe"/,/<\/devicePort>/d' -e '/<route type="mix" sink="Speaker Safe"/,+1d' "${2}"
             ;;
-        vendor/lib/hw/audio.primary.star.so)
-            for l in liba2dpoffload libbatterylistener libcirrusspkrprot libcomprcapture libexthwplugin libhdmiedid libhfp libsndmonitor libspkrprot libssrec; do
-                sed -i "s|/vendor/lib/${l}.so|/odm/lib/${l}.so\x00\x00\x00|g" "${2}"
-            done
-            "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
-            ;;
-        odm/lib/liba2dpoffload.so | odm/lib/libbatterylistener.so | odm/lib/libcomprcapture.so | odm/lib/libexthwplugin.so | odm/lib/libhdmiedid.so | odm/lib/libhfp.so | odm/lib/libsndmonitor.so | odm/lib/libspkrprot.so | odm/lib/libssrec.so | vendor/lib/hw/sound_trigger.primary.lahaina.so | vendor/lib/libaudioroute_ext.so)
+        vendor/lib/hw/audio.primary.lahaina.so | vendor/lib/hw/sound_trigger.primary.lahaina.so | vendor/lib/liba2dpoffload.so | vendor/lib/libaudioroute_ext.so | vendor/lib/libbatterylistener.so | vendor/lib/libcomprcapture.so | vendor/lib/libexthwplugin.so | vendor/lib/libhdmiedid.so | vendor/lib/libhdmipassthru.so | vendor/lib/libhfp.so | vendor/lib/libsndmonitor.so | vendor/lib/libspkrprot.so | vendor/lib/libssrec.so | vendor/lib64/libmmhardware.so)
             "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
             ;;
         vendor/lib64/android.hardware.secure_element@1.0-impl.so)
