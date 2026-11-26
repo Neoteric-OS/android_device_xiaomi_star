@@ -88,6 +88,10 @@ function blob_fixup() {
             ;;
         vendor/lib64/hw/com.qti.chi.override.so | vendor/lib64/libmialgoengine.so)
             "${PATCHELF}" --add-needed "libprocessgroup_shim.so" "${2}"
+            sed -i "s|/system/lib64/libion.so|/vendor/lib64/libion.so|" "${2}"
+            ;;
+        vendor/lib64/libwa_sat.so)
+            sed -i "s|/system/lib64\x00/\x00|/vendor/lib64\x00/\x00|" "${2}"
             ;;
         vendor/lib64/hw/camera.xiaomi.so)
             "${SIGSCAN}" -p "5e 07 00 94" -P "1F 20 03 D5" -f "${2}"
