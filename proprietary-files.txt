@@ -1802,6 +1802,7 @@ vendor/etc/init/init.time_daemon.rc
 vendor/lib64/libtime_genoff.so
 
 # ToF sensor
+vendor/lib64/libprotobuf-cpp-full-vendor-3.9.1.so
 vendor/lib64/vl53l5.hal@1.0.so
 vendor/lib64/vl53l5.hal@2.0.so
 
