@@ -318,7 +318,6 @@ use.voice.path.for.pcm.voip=true
 vendor.audio.spkcal.copy.inhal=true
 vendor.audio.usb.disable.sidetone=true
 vendor.bluetooth.soc=hastings
-vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.xiaomi.runin,com.xiaomi.cameratest,com.xiaomi.factory.mmi
 vendor.display.builtin_mirroring=1
 vendor.display.builtin_presentation=1
 vendor.display.enable_fb_scaling=1
