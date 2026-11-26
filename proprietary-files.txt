@@ -205,6 +205,7 @@ vendor/lib/soundfx/libshoebox.so
 
 # Audio Hardware
 vendor/lib/hw/audio.primary.lahaina.so:vendor/lib/hw/audio.primary.star.so;FIX_SONAME
+vendor/lib/hw/sound_trigger.primary.lahaina.so
 vendor/lib/liba2dpoffload.so:odm/lib/liba2dpoffload.so
 vendor/lib/libadm.so
 vendor/lib/libaudio_log_utils.so

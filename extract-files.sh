@@ -111,7 +111,7 @@ function blob_fixup() {
             done
             "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
             ;;
-        odm/lib/liba2dpoffload.so | odm/lib/libbatterylistener.so | odm/lib/libcomprcapture.so | odm/lib/libexthwplugin.so | odm/lib/libhdmiedid.so | odm/lib/libhfp.so | odm/lib/libsndmonitor.so | odm/lib/libspkrprot.so | odm/lib/libssrec.so | vendor/lib/libaudioroute_ext.so)
+        odm/lib/liba2dpoffload.so | odm/lib/libbatterylistener.so | odm/lib/libcomprcapture.so | odm/lib/libexthwplugin.so | odm/lib/libhdmiedid.so | odm/lib/libhfp.so | odm/lib/libsndmonitor.so | odm/lib/libspkrprot.so | odm/lib/libssrec.so | vendor/lib/hw/sound_trigger.primary.lahaina.so | vendor/lib/libaudioroute_ext.so)
             "${PATCHELF}" --replace-needed "libaudioroute.so" "libaudioroute-v34.so" "${2}"
             ;;
         vendor/lib64/android.hardware.secure_element@1.0-impl.so)
