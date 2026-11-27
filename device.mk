@@ -249,6 +249,7 @@ PRODUCT_PACKAGES += \
 # Overlays
 PRODUCT_PACKAGES += \
     StarFrameworks \
+    StarSettings \
     StarSystemUI \
     StarWifiRes
 
