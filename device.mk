@@ -253,6 +253,10 @@ PRODUCT_PACKAGES += \
     StarSystemUI \
     StarWifiRes
 
+# Parts
+PRODUCT_PACKAGES += \
+    XiaomiParts
+
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.2.vendor

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2025 The LineageOS Project
+                   2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/charge_bypass_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="bypass_charge_intro"
+        android:title="@string/charge_bypass_summary" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="bypass_charge"
+        android:persistent="false"
+        android:title="@string/charge_bypass_enable" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="bypass_charge_footer"
+        android:title="@string/charge_bypass_warning" />
+
+</PreferenceScreen>
