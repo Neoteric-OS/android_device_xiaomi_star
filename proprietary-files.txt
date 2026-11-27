@@ -1308,10 +1308,6 @@ vendor/lib64/libozowidening.so
 vendor/lib64/soundfx/libozoprocessing.so
 
 # Perf
-vendor/lib/libqti-perfd-client.so
-vendor/lib/vendor.qti.hardware.perf@2.0.so
-vendor/lib/vendor.qti.hardware.perf@2.1.so
-vendor/lib/vendor.qti.hardware.perf@2.2.so
 vendor/lib64/vendor.qti.memory.pasrmanager@1.0.so
 vendor/lib64/vendor.qti.memory.pasrmanager@1.1.so
 
