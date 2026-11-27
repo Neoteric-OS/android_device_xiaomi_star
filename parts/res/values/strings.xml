@@ -65,4 +65,29 @@
     <string name="dirac_headset_earphone">Mi Earphones</string>
     <string name="dirac_surround_title">3D surround</string>
     <string name="dirac_surround_summary">Widen the soundstage on headphones</string>
+
+    <!-- Rear display -->
+    <string name="rear_display_title">Rear display</string>
+    <string name="rear_display_summary">Show a clock, what\'s playing, a picture and notifications on the rear display while the main screen is off. Swipe up or down on the rear display to switch between them</string>
+    <string name="rear_display_enable">Use rear display</string>
+    <string name="rear_content_title">Pages</string>
+    <string name="rear_mode_clock">Clock</string>
+    <string name="rear_mode_music">Now playing</string>
+    <string name="rear_mode_music_summary">Shown when media is playing or paused</string>
+    <string name="rear_mode_picture">Picture</string>
+    <string name="rear_mode_picture_summary">Tap to choose a picture</string>
+    <string name="rear_media_next">Next track</string>
+    <string name="rear_media_previous">Previous track</string>
+    <string name="rear_media_play_pause">Play or pause</string>
+    <string name="rear_notification_hidden">Contents hidden</string>
+    <string name="rear_behavior_title">Behavior</string>
+    <string name="rear_notifications_title">Show notifications</string>
+    <string name="rear_notifications_summary">Show the latest notification, following your lock screen privacy settings</string>
+    <string name="rear_brightness_title">Brightness</string>
+    <string name="rear_timeout_title">Turn off after</string>
+    <string name="rear_timeout_10s">10 seconds</string>
+    <string name="rear_timeout_30s">30 seconds</string>
+    <string name="rear_timeout_1m">1 minute</string>
+    <string name="rear_timeout_never">Always on</string>
+    <string name="rear_display_footer">The rear display turns on when the main screen turns off, when a charger is connected, when music starts playing, and for new notifications. It opens on Now playing while media is playing.</string>
 </resources>

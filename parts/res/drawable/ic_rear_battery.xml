@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <vector
+            android:width="24dp"
+            android:height="12dp"
+            android:viewportWidth="24"
+            android:viewportHeight="12">
+            <path
+                android:pathData="M2,1h17a1,1 0,0 1,1 1v8a1,1 0,0 1,-1 1h-17a1,1 0,0 1,-1 -1v-8a1,1 0,0 1,1 -1z"
+                android:strokeWidth="1.5"
+                android:strokeColor="@android:color/system_neutral2_200" />
+            <path
+                android:fillColor="@android:color/system_neutral2_200"
+                android:pathData="M21.5,4h1.5v4h-1.5z" />
+        </vector>
+    </item>
+    <item
+        android:bottom="2.5dp"
+        android:left="2.5dp"
+        android:right="6.5dp"
+        android:top="2.5dp">
+        <clip
+            android:clipOrientation="horizontal"
+            android:gravity="left">
+            <shape android:shape="rectangle">
+                <corners android:radius="0.5dp" />
+                <solid android:color="@android:color/system_accent1_200" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

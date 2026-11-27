@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/rear_display_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="rear_intro"
+        android:title="@string/rear_display_summary" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="false"
+        android:key="rear_enable"
+        android:title="@string/rear_display_enable" />
+
+    <PreferenceCategory
+        android:dependency="rear_enable"
+        android:key="rear_content"
+        android:title="@string/rear_content_title">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="rear_page_clock"
+            android:title="@string/rear_mode_clock" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="rear_page_music"
+            android:summary="@string/rear_mode_music_summary"
+            android:title="@string/rear_mode_music" />
+
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="rear_page_picture"
+            android:summary="@string/rear_mode_picture_summary"
+            android:title="@string/rear_mode_picture" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="rear_notifications"
+            android:summary="@string/rear_notifications_summary"
+            android:title="@string/rear_notifications_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:dependency="rear_enable"
+        android:key="rear_behavior"
+        android:title="@string/rear_behavior_title">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:defaultValue="50"
+            android:key="rear_brightness"
+            android:max="100"
+            android:title="@string/rear_brightness_title"
+            app:min="1" />
+
+        <ListPreference
+            android:defaultValue="10000"
+            android:entries="@array/rear_timeout_entries"
+            android:entryValues="@array/rear_timeout_values"
+            android:key="rear_timeout"
+            android:summary="%s"
+            android:title="@string/rear_timeout_title" />
+
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="rear_footer"
+        android:title="@string/rear_display_footer" />
+
+</PreferenceScreen>

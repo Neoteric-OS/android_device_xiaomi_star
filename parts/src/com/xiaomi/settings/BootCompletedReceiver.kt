@@ -12,10 +12,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.xiaomi.settings.dirac.Dirac
+import com.xiaomi.settings.rear.RearDisplayService
 
 class BootCompletedReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         Dirac.restore(context)
+        context.startService(Intent(context, RearDisplayService::class.java))
     }
 }

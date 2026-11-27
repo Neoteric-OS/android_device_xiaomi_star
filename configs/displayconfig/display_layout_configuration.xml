@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<layouts>
+    <layout>
+        <state>0</state>
+        <display enabled="true" defaultDisplay="true">
+            <address>4630946736638489730</address>
+        </display>
+        <display enabled="true" displayGroup="rear">
+            <address>4630946457913958275</address>
+        </display>
+    </layout>
+</layouts>

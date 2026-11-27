@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <ImageButton
+        android:id="@+id/next"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@drawable/rear_button"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/rear_media_next"
+        android:src="@drawable/ic_rear_next"
+        android:tint="@android:color/system_accent1_100" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:id="@+id/art"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:background="@drawable/rear_disc"
+        android:clipToOutline="true"
+        android:contentDescription="@string/rear_media_play_pause">
+
+        <ImageView
+            android:id="@+id/art_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:background="@drawable/rear_disc_hole" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:singleLine="true"
+        android:textColor="@android:color/system_neutral1_50"
+        android:textSize="13sp"
+        android:textFontWeight="600" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <ImageButton
+        android:id="@+id/previous"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@drawable/rear_button"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/rear_media_previous"
+        android:src="@drawable/ic_rear_previous"
+        android:tint="@android:color/system_accent1_100" />
+
+</LinearLayout>

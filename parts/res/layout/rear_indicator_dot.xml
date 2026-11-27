@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/rear_dot"
+    android:layout_height="@dimen/rear_dot"
+    android:layout_marginVertical="2dp"
+    android:background="@drawable/rear_indicator_dot" />

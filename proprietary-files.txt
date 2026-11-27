@@ -1043,6 +1043,9 @@ vendor/etc/init/hw/init.batterysecret.rc
 vendor/etc/init/hw/init.mi_thermald.rc
 vendor/etc/init/hw/init.xiaomi.camera.rc
 
+# Input
+vendor/etc/input-port-associations.xml
+
 # IPA firmware
 vendor/etc/init/ipa_fws.rc
 vendor/firmware/ipa_fws.b00

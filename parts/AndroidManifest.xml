@@ -10,8 +10,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.xiaomi.settings">
 
+    <uses-permission android:name="android.permission.CONTROL_DISPLAY_BRIGHTNESS" />
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+    <uses-permission android:name="android.permission.MANAGE_NOTIFICATION_LISTENERS" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:label="@string/app_name"
@@ -59,6 +64,36 @@
                 android:name="com.android.settings.summary"
                 android:resource="@string/dirac_summary" />
         </activity>
+
+        <activity
+            android:name=".rear.RearDisplaySettingsActivity"
+            android:exported="true"
+            android:label="@string/rear_display_title"
+            android:theme="@style/Theme.SubSettingsBase">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/rear_display_summary" />
+        </activity>
+
+        <service
+            android:name=".rear.RearDisplayService"
+            android:exported="false" />
+
+        <service
+            android:name=".rear.RearNotificationListener"
+            android:exported="true"
+            android:label="@string/rear_display_title"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
     </application>
 </manifest>
