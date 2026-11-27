@@ -57,7 +57,7 @@ class RearDisplayService : Service() {
                 return
             }
             if (displayId != Display.DEFAULT_DISPLAY) return
-            val on = displayManager.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON
+            val on = powerManager.isInteractive(Display.DEFAULT_DISPLAY)
             if (on == mainOn) return
             mainOn = on
             if (on) {
@@ -133,7 +133,7 @@ class RearDisplayService : Service() {
         RearDisplay.onNotificationPosted = { handler.post { onNotificationPosted(it) } }
         RearDisplay.onNotificationRemoved = { handler.post { onNotificationRemoved(it) } }
 
-        mainOn = displayManager.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON
+        mainOn = powerManager.isInteractive(Display.DEFAULT_DISPLAY)
         if (mainOn) hide() else show()
     }
 
@@ -151,9 +151,10 @@ class RearDisplayService : Service() {
     }
 
     private fun onRearStateChanged() {
-        val on = display?.state == Display.STATE_ON
+        val display = display ?: return
+        val on = display.state == Display.STATE_ON
         when {
-            on && !shown -> if (enabled) show() else hide()
+            on && !shown && powerManager.isInteractive(display.displayId) -> if (enabled) show() else hide()
             !on && shown -> release()
         }
     }
@@ -255,15 +256,12 @@ class RearDisplayService : Service() {
         Log.d(TAG, "hide")
         handler.removeCallbacks(sleepRunnable)
         wakeLock?.release()
-        val display = display
-        if (display?.state != Display.STATE_ON) {
-            release()
-            return
-        }
-        // Dismissed in onRearStateChanged once off; dismissing first mirrors the main display.
+        val display = display ?: return release()
         powerManager.goToSleep(
             display.displayId, SystemClock.uptimeMillis(), PowerManager.GO_TO_SLEEP_REASON_APPLICATION, 0
         )
+        // Otherwise dismissed in onRearStateChanged once off; dismissing first mirrors the main display.
+        if (display.state == Display.STATE_OFF) release()
     }
 
     private fun release() {
