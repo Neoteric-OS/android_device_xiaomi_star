@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2018 The LineageOS Project
+                   2026 Neoteric OS
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/dirac_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="false"
+        android:key="dirac_enable"
+        android:title="@string/dirac_enable" />
+
+    <PreferenceCategory
+        android:key="dirac_sound"
+        android:title="@string/dirac_sound_title">
+
+        <ListPreference
+            android:defaultValue="4"
+            android:dependency="dirac_enable"
+            android:entries="@array/dirac_scenario_entries"
+            android:entryValues="@array/dirac_scenario_values"
+            android:key="dirac_scenario"
+            android:summary="%s"
+            android:title="@string/dirac_scenario_title" />
+
+        <ListPreference
+            android:defaultValue="0,0,0,0,0,0,0"
+            android:dependency="dirac_enable"
+            android:entries="@array/dirac_preset_entries"
+            android:entryValues="@array/dirac_preset_values"
+            android:key="dirac_preset"
+            android:summary="%s"
+            android:title="@string/dirac_preset_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="dirac_headphones"
+        android:title="@string/dirac_headphones_title">
+
+        <ListPreference
+            android:defaultValue="0"
+            android:dependency="dirac_enable"
+            android:entries="@array/dirac_headset_entries"
+            android:entryValues="@array/dirac_headset_values"
+            android:key="dirac_headset"
+            android:summary="%s"
+            android:title="@string/dirac_headset_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="dirac_enable"
+            android:key="dirac_surround"
+            android:summary="@string/dirac_surround_summary"
+            android:title="@string/dirac_surround_title" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
