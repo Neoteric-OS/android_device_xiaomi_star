@@ -41,7 +41,7 @@ class RearDisplayService : Service() {
     private var presentation: RearPresentation? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var media: MediaController? = null
-    private var mainOn = true
+    private var lastMainOn = true
     private var playing = false
     private var shown = false
     private var notification: RearPresentation.Notification? = null
@@ -56,16 +56,7 @@ class RearDisplayService : Service() {
                 onRearStateChanged()
                 return
             }
-            if (displayId != Display.DEFAULT_DISPLAY) return
-            val on = powerManager.isInteractive(Display.DEFAULT_DISPLAY)
-            if (on == mainOn) return
-            mainOn = on
-            if (on) {
-                notification = null
-                hide()
-            } else {
-                show()
-            }
+            if (displayId == Display.DEFAULT_DISPLAY) onMainPowerChanged()
         }
     }
 
@@ -76,6 +67,7 @@ class RearDisplayService : Service() {
 
     private val powerReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action != Intent.ACTION_POWER_CONNECTED) return onMainPowerChanged()
             if (!mainOn) show()
         }
     }
@@ -97,6 +89,7 @@ class RearDisplayService : Service() {
         updateMedia(it.orEmpty())
     }
 
+    private val mainOn get() = powerManager.isInteractive(Display.DEFAULT_DISPLAY)
     private val enabled get() = prefs.getBoolean(RearDisplay.KEY_ENABLE, false)
     private val notificationsEnabled get() = prefs.getBoolean(RearDisplay.KEY_NOTIFICATIONS, false)
     private val musicEnabled get() = prefs.getBoolean(RearDisplay.KEY_PAGE_MUSIC, true)
@@ -127,14 +120,19 @@ class RearDisplayService : Service() {
         Log.d(TAG, "Rear display: $display")
         displayManager.registerDisplayListener(displayListener, handler)
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
-        registerReceiver(powerReceiver, IntentFilter(Intent.ACTION_POWER_CONNECTED))
+        registerReceiver(powerReceiver, IntentFilter().apply {
+            addAction(Intent.ACTION_POWER_CONNECTED)
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_USER_PRESENT)
+        })
         sessionManager.addOnActiveSessionsChangedListener(sessionsListener, null, handler)
         updateMedia(sessionManager.getActiveSessions(null))
         RearDisplay.onNotificationPosted = { handler.post { onNotificationPosted(it) } }
         RearDisplay.onNotificationRemoved = { handler.post { onNotificationRemoved(it) } }
 
-        mainOn = powerManager.isInteractive(Display.DEFAULT_DISPLAY)
-        if (mainOn) hide() else show()
+        lastMainOn = mainOn
+        if (lastMainOn) hide() else show()
     }
 
     override fun onDestroy() {
@@ -148,6 +146,18 @@ class RearDisplayService : Service() {
         sessionManager.removeOnActiveSessionsChangedListener(sessionsListener)
         media?.unregisterCallback(mediaCallback)
         super.onDestroy()
+    }
+
+    private fun onMainPowerChanged() {
+        val on = mainOn
+        if (on == lastMainOn) return
+        lastMainOn = on
+        if (on) {
+            notification = null
+            hide()
+        } else {
+            show()
+        }
     }
 
     private fun onRearStateChanged() {
