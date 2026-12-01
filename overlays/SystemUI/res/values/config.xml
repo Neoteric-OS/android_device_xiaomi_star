@@ -4,4 +4,21 @@
     <string-array name="config_keyguardPresentationExcludedDisplays" translatable="false">
         <item>local:4630946457913958275</item>
     </string-array>
+    <string name="doze_brightness_sensor_type" translatable="false">xiaomi.sensor.aod</string>
+    <integer-array name="config_doze_brightness_sensor_to_brightness">
+        <item>-1</item>
+        <item>-1</item>
+        <item>-1</item>
+        <item>2</item>     <!-- 3: very dark, doze LBM -->
+        <item>18</item>    <!-- 4: bright, doze HBM (raw backlight above 100) -->
+        <item>2</item>     <!-- 5: dark, doze LBM -->
+    </integer-array>
+    <integer-array name="config_doze_brightness_sensor_to_scrim_opacity">
+        <item>-1</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+    </integer-array>
 </resources>
