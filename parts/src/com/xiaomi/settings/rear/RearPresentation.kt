@@ -142,6 +142,8 @@ class RearPresentation(
         updateIndicator()
     }
 
+    val currentPage get() = pages.getOrNull(current)
+
     fun reloadPicture() {
         val view = views.remove(Page.PICTURE) ?: return
         (view.parent as? ViewGroup)?.removeView(view)

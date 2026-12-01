@@ -45,6 +45,7 @@ class RearDisplayService : Service() {
     private var playing = false
     private var shown = false
     private var notification: RearPresentation.Notification? = null
+    private var lastPage: RearPresentation.Page? = null
 
     private val sleepRunnable = Runnable { hide() }
 
@@ -245,7 +246,7 @@ class RearDisplayService : Service() {
         }
         presentation.bind(
             pages(), media, notification,
-            focus ?: RearPresentation.Page.MUSIC.takeIf { !shown && playing },
+            focus ?: lastPage.takeIf { !shown },
         )
         presentation.show()
 
@@ -277,6 +278,7 @@ class RearDisplayService : Service() {
     private fun release() {
         handler.removeCallbacks(sleepRunnable)
         wakeLock?.release()
+        presentation?.currentPage?.let { lastPage = it }
         presentation?.dismiss()
         presentation = null
         shown = false
