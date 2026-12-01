@@ -22,7 +22,9 @@ import android.media.session.MediaController
 import android.media.session.PlaybackState
 import android.transition.TransitionManager
 import android.view.Display
+import android.view.GestureDetector
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -41,6 +43,7 @@ class RearPresentation(
     context: Context,
     display: Display,
     private val onInteract: () -> Unit,
+    onSleep: () -> Unit,
 ) : Presentation(context, display, android.R.style.Theme_DeviceDefault_NoActionBar) {
 
     enum class Page { CLOCK, PICTURE, MUSIC, NOTIFICATION }
@@ -76,6 +79,11 @@ class RearPresentation(
     private var battery: Intent? = null
     private var hasNotification = false
 
+    private val doubleTap = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent) = true
+        override fun onDoubleTap(e: MotionEvent) = true.also { onSleep() }
+    })
+
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             battery = intent
@@ -88,6 +96,7 @@ class RearPresentation(
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
             object : RecyclerView.ViewHolder(FrameLayout(parent.context).apply {
                 layoutParams = RecyclerView.LayoutParams(MATCH, MATCH)
+                setOnTouchListener { _, event -> doubleTap.onTouchEvent(event) }
             }) {}
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {

@@ -239,9 +239,11 @@ class RearDisplayService : Service() {
         displayManager.setBrightness(
             display.displayId, prefs.getInt(RearDisplay.KEY_BRIGHTNESS, 50) / 100f
         )
-        val presentation = presentation ?: RearPresentation(this, display) {
-            if (shown) show()
-        }.also {
+        val presentation = presentation ?: RearPresentation(
+            this, display,
+            onInteract = { if (shown) show() },
+            onSleep = { if (prefs.getBoolean(RearDisplay.KEY_DOUBLE_TAP, true)) hide() },
+        ).also {
             presentation = it
         }
         presentation.bind(

@@ -22,6 +22,7 @@ object RearDisplay {
     const val KEY_TIMEOUT = "rear_timeout"
     const val KEY_PICTURE = "rear_picture"
     const val KEY_NOTIFICATIONS = "rear_notifications"
+    const val KEY_DOUBLE_TAP = "rear_double_tap"
 
     const val DENSITY_DPI = 160
 

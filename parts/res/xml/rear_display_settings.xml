@@ -66,6 +66,12 @@
             android:summary="%s"
             android:title="@string/rear_timeout_title" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="rear_double_tap"
+            android:summary="@string/rear_double_tap_summary"
+            android:title="@string/rear_double_tap_title" />
+
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
