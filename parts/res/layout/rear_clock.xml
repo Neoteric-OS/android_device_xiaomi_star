@@ -8,19 +8,37 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
+    android:clipChildren="false"
     android:gravity="center"
     android:orientation="vertical">
 
-    <TextClock
+    <FrameLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif"
-        android:format12Hour="hh"
-        android:format24Hour="HH"
-        android:includeFontPadding="false"
-        android:textColor="@android:color/system_accent1_200"
-        android:textFontWeight="600"
-        android:textSize="72sp" />
+        android:clipChildren="false">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:format12Hour="hh"
+            android:format24Hour="HH"
+            android:includeFontPadding="false"
+            android:textColor="@android:color/system_accent1_200"
+            android:textFontWeight="600"
+            android:textSize="72sp" />
+
+        <View
+            android:id="@+id/notification_dot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="top|start"
+            android:background="@drawable/rear_notification_dot"
+            android:translationX="-10dp"
+            android:translationY="4dp"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
     <TextClock
         android:layout_width="wrap_content"

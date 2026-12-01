@@ -74,6 +74,7 @@ class RearPresentation(
     private var spin: ObjectAnimator? = null
     private val hideIndicator = Runnable { indicator.animate().alpha(0f) }
     private var battery: Intent? = null
+    private var hasNotification = false
 
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -125,6 +126,8 @@ class RearPresentation(
         media = controller
         if (Page.MUSIC in pages) controller?.let(::bindMedia) else spin?.pause()
         notification?.let(::bindNotification)
+        hasNotification = notification != null
+        views[Page.CLOCK]?.let(::bindNotificationDot)
         val target = focus?.takeIf { it in pages } ?: this.pages.getOrNull(current)
         if (pages != this.pages) {
             this.pages = pages
@@ -163,7 +166,10 @@ class RearPresentation(
 
     private fun pageView(page: Page) = views.getOrPut(page) {
         when (page) {
-            Page.CLOCK -> inflater.inflate(R.layout.rear_clock, null).also(::bindBattery)
+            Page.CLOCK -> inflater.inflate(R.layout.rear_clock, null).also {
+                bindBattery(it)
+                bindNotificationDot(it)
+            }
             Page.PICTURE -> inflater.inflate(R.layout.rear_picture, null).apply {
                 (this as ImageView).setImageBitmap(
                     BitmapFactory.decodeFile(RearDisplay.pictureFile(context).path)
@@ -248,6 +254,11 @@ class RearPresentation(
             if (charging) View.VISIBLE else View.GONE
         view.findViewById<TextView>(R.id.battery_level).text =
             NumberFormat.getPercentInstance().format(level / 100.0)
+    }
+
+    private fun bindNotificationDot(view: View) {
+        view.findViewById<View>(R.id.notification_dot).visibility =
+            if (hasNotification) View.VISIBLE else View.GONE
     }
 
     private fun bindNotification(notification: Notification) {
