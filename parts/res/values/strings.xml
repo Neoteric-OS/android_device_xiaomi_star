@@ -75,7 +75,7 @@
     <string name="rear_mode_music">Now playing</string>
     <string name="rear_mode_music_summary">Shown when media is playing or paused</string>
     <string name="rear_mode_picture">Picture</string>
-    <string name="rear_mode_picture_summary">Tap to choose a picture</string>
+    <string name="rear_mode_picture_summary">Tap to choose a picture. Tap the picture in the preview above to move or zoom it</string>
     <string name="rear_media_next">Next track</string>
     <string name="rear_media_previous">Previous track</string>
     <string name="rear_media_play_pause">Play or pause</string>
@@ -89,6 +89,7 @@
     <string name="rear_timeout_30s">30 seconds</string>
     <string name="rear_timeout_1m">1 minute</string>
     <string name="rear_timeout_never">Always on</string>
+    <string name="rear_crop_done">Done</string>
     <string name="rear_double_tap_title">Double tap to turn off</string>
     <string name="rear_double_tap_summary">Double tap the rear display to turn it off</string>
     <string name="rear_mirror_title">Mirror main screen</string>

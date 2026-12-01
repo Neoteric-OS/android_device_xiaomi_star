@@ -8,6 +8,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/rear_display_title">
 
+    <com.xiaomi.settings.rear.RearPreviewPreference
+        android:key="rear_preview" />
+
     <com.android.settingslib.widget.TopIntroPreference
         android:key="rear_intro"
         android:title="@string/rear_display_summary" />

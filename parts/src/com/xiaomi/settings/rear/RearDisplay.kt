@@ -26,6 +26,8 @@ object RearDisplay {
     const val KEY_MIRROR = "rear_mirror"
 
     const val DENSITY_DPI = 160
+    const val WIDTH = 126
+    const val HEIGHT = 294
 
     var onNotificationPosted: ((StatusBarNotification) -> Unit)? = null
     var onNotificationRemoved: ((String) -> Unit)? = null
@@ -35,4 +37,5 @@ object RearDisplay {
             .firstOrNull { it.type == Display.TYPE_INTERNAL }
 
     fun pictureFile(context: Context) = File(context.filesDir, "rear_picture")
+    fun pictureSourceFile(context: Context) = File(context.filesDir, "rear_picture_source")
 }

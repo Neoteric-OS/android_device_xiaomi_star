@@ -252,17 +252,7 @@ class RearPresentation(
     }
 
     private fun bindBattery(view: View) {
-        val intent = battery ?: return
-        val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 /
-            intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
-        val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
-        val charging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
-            status == BatteryManager.BATTERY_STATUS_FULL
-        view.findViewById<ImageView>(R.id.battery_icon).setImageLevel(level * 100)
-        view.findViewById<View>(R.id.battery_charging).visibility =
-            if (charging) View.VISIBLE else View.GONE
-        view.findViewById<TextView>(R.id.battery_level).text =
-            NumberFormat.getPercentInstance().format(level / 100.0)
+        battery?.let { bindBattery(view, it) }
     }
 
     private fun bindNotificationDot(view: View) {
@@ -291,5 +281,18 @@ class RearPresentation(
         private const val SPIN_DURATION_MS = 15000L
         private const val INDICATOR_TIMEOUT_MS = 1500L
         private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+
+        fun bindBattery(view: View, intent: Intent) {
+            val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 /
+                intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+            val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, 0)
+            val charging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                status == BatteryManager.BATTERY_STATUS_FULL
+            view.findViewById<ImageView>(R.id.battery_icon).setImageLevel(level * 100)
+            view.findViewById<View>(R.id.battery_charging).visibility =
+                if (charging) View.VISIBLE else View.GONE
+            view.findViewById<TextView>(R.id.battery_level).text =
+                NumberFormat.getPercentInstance().format(level / 100.0)
+        }
     }
 }
