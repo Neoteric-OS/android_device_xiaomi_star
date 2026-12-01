@@ -91,5 +91,7 @@
     <string name="rear_timeout_never">Always on</string>
     <string name="rear_double_tap_title">Double tap to turn off</string>
     <string name="rear_double_tap_summary">Double tap the rear display to turn it off</string>
+    <string name="rear_mirror_title">Mirror main screen</string>
+    <string name="rear_mirror_summary">Show the main screen on the rear display while it\'s on, for example as a camera viewfinder</string>
     <string name="rear_display_footer">The rear display turns on when the main screen turns off, when a charger is connected, when music starts playing, and for new notifications. It opens on Now playing while media is playing.</string>
 </resources>

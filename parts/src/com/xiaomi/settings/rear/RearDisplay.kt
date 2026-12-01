@@ -23,6 +23,7 @@ object RearDisplay {
     const val KEY_PICTURE = "rear_picture"
     const val KEY_NOTIFICATIONS = "rear_notifications"
     const val KEY_DOUBLE_TAP = "rear_double_tap"
+    const val KEY_MIRROR = "rear_mirror"
 
     const val DENSITY_DPI = 160
 

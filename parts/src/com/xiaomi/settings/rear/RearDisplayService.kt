@@ -63,7 +63,11 @@ class RearDisplayService : Service() {
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == RearDisplay.KEY_PICTURE) presentation?.reloadPicture()
-        if (!enabled) hide() else if (shown) show()
+        when {
+            !enabled -> hide()
+            mainOn -> onMainOn()
+            shown -> show()
+        }
     }
 
     private val powerReceiver = object : BroadcastReceiver() {
@@ -94,6 +98,7 @@ class RearDisplayService : Service() {
     private val enabled get() = prefs.getBoolean(RearDisplay.KEY_ENABLE, false)
     private val notificationsEnabled get() = prefs.getBoolean(RearDisplay.KEY_NOTIFICATIONS, false)
     private val musicEnabled get() = prefs.getBoolean(RearDisplay.KEY_PAGE_MUSIC, true)
+    private val mirroring get() = enabled && mainOn && prefs.getBoolean(RearDisplay.KEY_MIRROR, false)
 
     private fun pages() = buildList {
         if (prefs.getBoolean(RearDisplay.KEY_PAGE_CLOCK, true)) add(RearPresentation.Page.CLOCK)
@@ -133,7 +138,7 @@ class RearDisplayService : Service() {
         RearDisplay.onNotificationRemoved = { handler.post { onNotificationRemoved(it) } }
 
         lastMainOn = mainOn
-        if (lastMainOn) hide() else show()
+        if (lastMainOn) onMainOn() else show()
     }
 
     override fun onDestroy() {
@@ -155,17 +160,39 @@ class RearDisplayService : Service() {
         lastMainOn = on
         if (on) {
             notification = null
-            hide()
+            onMainOn()
         } else {
             show()
         }
     }
 
+    private fun onMainOn() = if (mirroring) mirror() else hide()
+
+    private fun mirror() {
+        val display = display ?: return
+        release()
+        wake(display)
+        lock(display).acquire()
+    }
+
+    private fun wake(display: Display) {
+        powerManager.wakeUp(
+            SystemClock.uptimeMillis(), PowerManager.WAKE_REASON_APPLICATION, TAG, display.displayId
+        )
+        displayManager.setBrightness(
+            display.displayId, prefs.getInt(RearDisplay.KEY_BRIGHTNESS, 50) / 100f
+        )
+    }
+
+    private fun lock(display: Display) = wakeLock ?: powerManager.newWakeLock(
+        PowerManager.SCREEN_BRIGHT_WAKE_LOCK, TAG, display.displayId
+    ).apply { setReferenceCounted(false) }.also { wakeLock = it }
+
     private fun onRearStateChanged() {
         val display = display ?: return
         val on = display.state == Display.STATE_ON
         when {
-            on && !shown && powerManager.isInteractive(display.displayId) -> if (enabled) show() else hide()
+            on && !shown && !mirroring && powerManager.isInteractive(display.displayId) -> if (enabled) show() else hide()
             !on && shown -> release()
         }
     }
@@ -233,12 +260,7 @@ class RearDisplayService : Service() {
         if (!enabled) return
         Log.d(TAG, "show focus=$focus display=${display.displayId}")
         handler.removeCallbacks(sleepRunnable)
-        powerManager.wakeUp(
-            SystemClock.uptimeMillis(), PowerManager.WAKE_REASON_APPLICATION, TAG, display.displayId
-        )
-        displayManager.setBrightness(
-            display.displayId, prefs.getInt(RearDisplay.KEY_BRIGHTNESS, 50) / 100f
-        )
+        wake(display)
         val presentation = presentation ?: RearPresentation(
             this, display,
             onInteract = { if (shown) show() },
@@ -253,9 +275,7 @@ class RearDisplayService : Service() {
         presentation.show()
 
         val timeout = prefs.getString(RearDisplay.KEY_TIMEOUT, "10000")!!.toLong()
-        val lock = wakeLock ?: powerManager.newWakeLock(
-            PowerManager.SCREEN_BRIGHT_WAKE_LOCK, TAG, display.displayId
-        ).apply { setReferenceCounted(false) }.also { wakeLock = it }
+        val lock = lock(display)
         if (timeout > 0) {
             lock.acquire(timeout)
             handler.postDelayed(sleepRunnable, timeout)

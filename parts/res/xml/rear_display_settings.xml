@@ -72,6 +72,12 @@
             android:summary="@string/rear_double_tap_summary"
             android:title="@string/rear_double_tap_title" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="rear_mirror"
+            android:summary="@string/rear_mirror_summary"
+            android:title="@string/rear_mirror_title" />
+
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
