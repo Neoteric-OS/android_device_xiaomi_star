@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.database.ContentObserver
 import android.hardware.display.DisplayManager
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -21,7 +22,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import android.os.UserHandle
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import android.util.Log
@@ -61,7 +61,12 @@ class RearDisplayService : Service() {
         }
     }
 
+    private val doubleTapObserver = object : ContentObserver(handler) {
+        override fun onChange(selfChange: Boolean) = updateDoubleTap()
+    }
+
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == RearDisplay.KEY_ENABLE) updateDoubleTap()
         if (key == RearDisplay.KEY_PICTURE) presentation?.reloadPicture()
         when {
             !enabled -> hide()
@@ -125,6 +130,10 @@ class RearDisplayService : Service() {
         display = RearDisplay.find(displayManager)
         Log.d(TAG, "Rear display: $display")
         displayManager.registerDisplayListener(displayListener, handler)
+        contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.DOUBLE_TAP_TO_WAKE), false, doubleTapObserver
+        )
+        updateDoubleTap()
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
         registerReceiver(powerReceiver, IntentFilter().apply {
             addAction(Intent.ACTION_POWER_CONNECTED)
@@ -147,6 +156,7 @@ class RearDisplayService : Service() {
         hide()
         release()
         displayManager.unregisterDisplayListener(displayListener)
+        contentResolver.unregisterContentObserver(doubleTapObserver)
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
         unregisterReceiver(powerReceiver)
         sessionManager.removeOnActiveSessionsChangedListener(sessionsListener)
@@ -204,6 +214,12 @@ class RearDisplayService : Service() {
         display = found
     }
 
+    private fun updateDoubleTap() {
+        val on = enabled && secureInt(Settings.Secure.DOUBLE_TAP_TO_WAKE, 0) == 1
+        runCatching { RearDisplay.DOUBLE_TAP_NODE.writeText(if (on) "1" else "0") }
+            .onFailure { Log.e(TAG, "Failed to set rear double tap", it) }
+    }
+
     private fun updateMedia(controllers: List<MediaController>) {
         media?.unregisterCallback(mediaCallback)
         media = controllers.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
@@ -252,8 +268,8 @@ class RearDisplayService : Service() {
         )
     }
 
-    private fun secureInt(name: String) =
-        Settings.Secure.getIntForUser(contentResolver, name, 1, UserHandle.USER_CURRENT)
+    private fun secureInt(name: String, default: Int = 1) =
+        Settings.Secure.getInt(contentResolver, name, default)
 
     private fun show(focus: RearPresentation.Page? = null) {
         val display = display ?: return

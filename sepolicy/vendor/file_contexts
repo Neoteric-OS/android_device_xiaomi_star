@@ -7,4 +7,5 @@
 /mnt/vendor/persist/goodix(/.*)?                                          u:object_r:fingerprint_vendor_data_file:s0
 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_hbm            u:object_r:vendor_sysfs_udfps:s0
 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui             u:object_r:vendor_sysfs_udfps:s0
+/sys/devices/platform/soc/990000\.i2c/i2c-0/0-0024/easy_wakeup_gesture  u:object_r:vendor_sysfs_rear_touch:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0

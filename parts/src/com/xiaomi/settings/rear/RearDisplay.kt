@@ -36,6 +36,8 @@ object RearDisplay {
         displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)
             .firstOrNull { it.type == Display.TYPE_INTERNAL }
 
+    val DOUBLE_TAP_NODE = File("/sys/devices/platform/soc/990000.i2c/i2c-0/0-0024/easy_wakeup_gesture")
+
     fun pictureFile(context: Context) = File(context.filesDir, "rear_picture")
     fun pictureSourceFile(context: Context) = File(context.filesDir, "rear_picture_source")
 }
