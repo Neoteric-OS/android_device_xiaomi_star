@@ -23,3 +23,6 @@ on boot
 
     chown system system /dev/xiaomi-touch
     chmod 0660 /dev/xiaomi-touch
+
+on property:sys.boot_completed=1
+    chmod 0666 /sys/class/qcom-battery/input_suspend
