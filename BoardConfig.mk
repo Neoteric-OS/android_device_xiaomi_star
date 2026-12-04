@@ -96,6 +96,12 @@ BOARD_KERNEL_CMDLINE := \
     loop.max_part=7 \
     msm_rtb.filter=0x237 \
     pcie_ports=compat \
+    ramoops.console_size=0x200000 \
+    ramoops.mem_address=0xb0000000 \
+    ramoops.mem_size=0x400000 \
+    ramoops.pmsg_size=0x100000 \
+    ramoops.record_size=0x40000 \
+    ramoops_memreserve=4M \
     service_locator.enable=1 \
     swiotlb=0
 
