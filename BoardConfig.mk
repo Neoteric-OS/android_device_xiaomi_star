@@ -105,6 +105,8 @@ BOARD_KERNEL_CMDLINE := \
     service_locator.enable=1 \
     swiotlb=0
 
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+
 TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE)
 TARGET_KERNEL_CONFIG := \
     vendor/lahaina-qgki_defconfig \
@@ -114,7 +116,6 @@ TARGET_KERNEL_CONFIG := \
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8350
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-gnu-
 TARGET_KERNEL_CLANG_VERSION := r563880c
-TARGET_KERNEL_USE_RBE := false
 
 BOOT_KERNEL_MODULES := \
     adsp_loader_dlkm.ko \
