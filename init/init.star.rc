@@ -26,3 +26,9 @@ on boot
 
 on property:sys.boot_completed=1
     chmod 0666 /sys/class/qcom-battery/input_suspend
+
+on property:persist.vendor.ssr.restart_level=ALL_ENABLE
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6490/recovery 1
+
+on property:persist.vendor.ssr.restart_level=ALL_DISABLE
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6490/recovery 0
