@@ -168,12 +168,7 @@ class RearDisplayService : Service() {
         val on = mainOn
         if (on == lastMainOn) return
         lastMainOn = on
-        if (on) {
-            notification = null
-            onMainOn()
-        } else {
-            show()
-        }
+        if (on) onMainOn() else show()
     }
 
     private fun onMainOn() = if (mirroring) mirror() else hide()
@@ -233,14 +228,18 @@ class RearDisplayService : Service() {
 
     private fun onNotificationPosted(sbn: StatusBarNotification) {
         if (mainOn || !enabled || !notificationsEnabled) return
-        notification = toRearNotification(sbn) ?: return
+        if (toRearNotification(sbn) == null) return
         show(RearPresentation.Page.NOTIFICATION)
     }
 
-    private fun onNotificationRemoved(key: String) {
-        if (key != notification?.key) return
-        notification = null
+    private fun onNotificationRemoved(key: String?) {
+        if (key != null && key != notification?.key) return
+        updateNotification()
         rebind()
+    }
+
+    private fun updateNotification() {
+        notification = RearDisplay.listener?.active()?.firstNotNullOfOrNull(::toRearNotification)
     }
 
     private fun toRearNotification(sbn: StatusBarNotification): RearPresentation.Notification? {
@@ -277,6 +276,7 @@ class RearDisplayService : Service() {
         Log.d(TAG, "show focus=$focus display=${display.displayId}")
         handler.removeCallbacks(sleepRunnable)
         wake(display)
+        updateNotification()
         val presentation = presentation ?: RearPresentation(
             this, display,
             onInteract = { if (shown) show() },

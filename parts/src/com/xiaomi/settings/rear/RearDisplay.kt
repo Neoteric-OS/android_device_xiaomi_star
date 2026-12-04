@@ -30,7 +30,8 @@ object RearDisplay {
     const val HEIGHT = 294
 
     var onNotificationPosted: ((StatusBarNotification) -> Unit)? = null
-    var onNotificationRemoved: ((String) -> Unit)? = null
+    var onNotificationRemoved: ((String?) -> Unit)? = null
+    var listener: RearNotificationListener? = null
 
     fun find(displayManager: DisplayManager): Display? =
         displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)
